@@ -1,4 +1,4 @@
-package com.devvrat.minibanking.controller;
+package com.devvrat.minibanking.dto;
 
 import java.time.LocalDateTime;
 
