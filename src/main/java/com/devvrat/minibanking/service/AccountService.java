@@ -1,9 +1,9 @@
 package com.devvrat.minibanking.service;
 
 import com.devvrat.minibanking.dto.CreateAccountRequest;
+import com.devvrat.minibanking.exception.AccountNotFoundException;
 import com.devvrat.minibanking.model.Account;
 import org.springframework.stereotype.Service;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -29,7 +29,11 @@ public class AccountService {
     }
 
     public Account getById(Long id) {
-        return accountHashMap.get(id);
+        if (accountHashMap.containsKey(id)){
+            return accountHashMap.get(id);
+        }
+        throw new AccountNotFoundException(id);
+
     }
 
 
